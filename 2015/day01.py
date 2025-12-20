@@ -1,23 +1,35 @@
-# dayXX.py
+# day01.py
 
 def parse_input(file_path):
-    """Read input file and return a list of lines."""
     with open(file_path) as f:
-        return f.read().splitlines()
+        return f.read()
 
 def part1(data):
-    """Solve part 1 of the puzzle."""
-    # TODO: implement solution
-    return None
+    floor = 0
+    for char in data:
+        if char == '(':
+            floor += 1
+        elif char == ')':
+            floor -= 1
+    return floor
 
 def part2(data):
-    """Solve part 2 of the puzzle."""
-    # TODO: implement solution
-    return None
+    floor, index = 0, 0
+    for char in data:
+        if char == '(':
+            floor += 1
+            index += 1
+        elif char == ')':
+            floor -= 1
+            index += 1
+        if floor < 0:
+            break
+
+    return index
 
 # ===== Main program =====
 def main():
-    input_file = "inputs/dayXX.txt"  # Replace XX with the day number
+    input_file = "inputs/day01.txt"  # Replace XX with the day number
     data = parse_input(input_file)
 
     result1 = part1(data)
