@@ -14,7 +14,7 @@ def part2(data):
 
 # ===== Main program =====
 def main():
-    input_file = "inputs/dayXX.txt"  # Replace XX with the day number
+    input_file = "XXXX/inputs/dayXX.txt"  # Replace XXXX with year and XX with the day number
     data = parse_input(input_file)
 
     result1 = part1(data)
