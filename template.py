@@ -1,17 +1,14 @@
 # dayXX.py
 
 def parse_input(file_path):
-    """Read input file and return a list of lines."""
     with open(file_path) as f:
         return f.read().splitlines()
 
 def part1(data):
-    """Solve part 1 of the puzzle."""
     # TODO: implement solution
     return None
 
 def part2(data):
-    """Solve part 2 of the puzzle."""
     # TODO: implement solution
     return None
 
