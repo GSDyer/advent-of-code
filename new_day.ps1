@@ -27,7 +27,12 @@ if (!(Test-Path $inputsFolder)) {
 }
 
 # Copy template to new day file
-Copy-Item $templateFile $newDayFile -Force
+if (Test-Path $newDayFile) {
+    Write-Host "Day file already exists: $newDayFile"
+}
+else {
+    Copy-Item $templateFile $newDayFile
+}
 
 # Create empty input file if it doesn't exist
 if (!(Test-Path $inputFile)) {
