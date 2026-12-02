@@ -1,30 +1,19 @@
 # day01.py
+from collections import Counter
 
 def parse_input(file_path):
     with open(file_path) as f:
         return f.read().splitlines()
 
 def part1(data):
-    id_count = {}
-    for i in data:
-        if i in id_count:
-            id_count[i] += 1
-        else:
-            id_count[i] = 1
-    top3 = sorted(id_count.items(), key=lambda x: x[1], reverse=True)[:3]
-    top3 = [int(key) for key, count in top3]
-    return top3[0] * top3[1] * top3[2]
+    counts = Counter(data)
+    top3 = counts.most_common(3)
+    return int(top3[0][0]) * int(top3[1][0]) * int(top3[2][0])
 
 def part2(data):
-    id_count = {}
-    for i in data:
-        if i in id_count:
-            id_count[i] += 1
-        else:
-            id_count[i] = 1
-    top3 = sorted(id_count.items(), key=lambda x: x[1], reverse=False)[:3]
-    top3 = [int(key) for key, count in top3]
-    return top3[0] * top3[1] * top3[2]
+    counts = Counter(data)
+    bottom3 = sorted(counts.items(), key=lambda x: x[1])[:3] #bottom3 is tuple, we want to sort by 2nd element of tuple (the count)
+    return int(bottom3[0][0]) * int(bottom3[1][0]) * int(bottom3[2][0])
 
 # ===== Main program =====
 def main():
